@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ascend Creative Studio | Strategic Marketing for Growth</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sage-green: #8B9E8A;
+            --dusty-blue: #8FA3B0;
+            --off-white: #F9F8F6;
+            --warm-gray: #5A5550;
+            --muted-charcoal: #3D3935;
+            --light-sage: #A8B5A7;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background-color: var(--off-white);
+            color: var(--warm-gray);
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Lora', serif;
+            color: var(--muted-charcoal);
+            font-weight: 600;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(249, 248, 246, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 5%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(139, 158, 138, 0.15);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Lora', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--sage-green);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--warm-gray);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--sage-green);
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--sage-green);
+            margin: 3px 0;
+            transition: all 0.3s ease;
+            border-radius: 3px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 5% 4rem;
+            background: linear-gradient(135deg, rgba(139, 158, 138, 0.05) 0%, rgba(143, 163, 176, 0.05) 100%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-logo {
+            max-width: 320px;
+            width: 90%;
+            height: auto;
+            margin: 0 auto 2rem;
+            display: block;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            color: var(--dusty-blue);
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background-color: var(--sage-green);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(139, 158, 138, 0.2);
+        }
+
+        .cta-button:hover {
+            background-color: var(--dusty-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(143, 163, 176, 0.3);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.15rem;
+            color: var(--dusty-blue);
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* What We Do - Removed white background */
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            padding: 2rem;
+            background: var(--off-white);
+            border-radius: 15px;
+            border: 1px solid rgba(139, 158, 138, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(139, 158, 138, 0.15);
+        }
+
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--sage-green);
+        }
+
+        .feature-card p {
+            color: var(--warm-gray);
+            line-height: 1.7;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: transparent;
+            padding: 2.5rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--sage-green);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:nth-child(2) {
+            border-left-color: var(--dusty-blue);
+        }
+
+        .service-card:nth-child(3) {
+            border-left-color: var(--light-sage);
+        }
+
+        .service-card:hover {
+            transform: translateX(5px);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--warm-gray);
+        }
+
+        /* Pricing */
+        .pricing {
+            background: linear-gradient(135deg, rgba(139, 158, 138, 0.08) 0%, rgba(143, 163, 176, 0.08) 100%);
+            padding: 5rem 5%;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .pricing-card.featured {
+            border: 2px solid var(--sage-green);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -15px;
+            right: 30px;
+            background: var(--sage-green);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            color: var(--sage-green);
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--muted-charcoal);
+            margin: 1rem 0;
+        }
+
+        .price-period {
+            font-size: 1rem;
+            color: var(--warm-gray);
+            font-weight: 400;
+        }
+
+        .onboarding-fee {
+            color: var(--dusty-blue);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .pricing-features li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(139, 158, 138, 0.1);
+            color: var(--warm-gray);
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-features li:before {
+            content: "✓";
+            color: var(--sage-green);
+            font-weight: 600;
+            margin-right: 0.75rem;
+        }
+
+        /* Contact */
+        .contact {
+            text-align: center;
+            padding: 5rem 5%;
+        }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact p {
+            font-size: 1.15rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .contact-link.primary {
+            background-color: var(--sage-green);
+            color: white;
+            box-shadow: 0 4px 15px rgba(139, 158, 138, 0.2);
+        }
+
+        .contact-link.primary:hover {
+            background-color: var(--dusty-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(143, 163, 176, 0.3);
+        }
+
+        .contact-link.secondary {
+            background-color: white;
+            color: var(--sage-green);
+            border: 2px solid var(--sage-green);
+        }
+
+        .contact-link.secondary:hover {
+            background-color: var(--sage-green);
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--muted-charcoal);
+            color: var(--off-white);
+            text-align: center;
+            padding: 2rem 5%;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--sage-green);
+            text-decoration: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                right: -100%;
+                top: 0;
+                flex-direction: column;
+                background-color: var(--off-white);
+                width: 70%;
+                height: 100vh;
+                text-align: left;
+                transition: right 0.3s ease;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                padding: 5rem 2rem 2rem;
+                gap: 0;
+                z-index: 1000;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links li {
+                margin: 0;
+                border-bottom: 1px solid rgba(139, 158, 138, 0.15);
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 1.2rem 0;
+                font-size: 1.1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-logo {
+                max-width: 240px;
+            }
+
+            .hero .tagline {
+                font-size: 1.1rem;
+                padding: 0 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .section-subtitle {
+                font-size: 1rem;
+                padding: 0 1rem;
+            }
+
+            .features-grid,
+            .services-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 3rem 5%;
+            }
+
+            .what-we-do {
+                padding: 3rem 5%;
+                margin: 0 2%;
+            }
+
+            .feature-card,
+            .service-card,
+            .pricing-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .logo {
+                font-size: 1.1rem;
+            }
+
+            nav {
+                padding: 1rem 5%;
+            }
+
+            .cta-button,
+            .contact-link {
+                padding: 1rem 2rem;
+                font-size: 0.95rem;
+            }
+
+            .price {
+                font-size: 2rem;
+            }
+
+            .hero {
+                padding: 6rem 5% 3rem;
+            }
+        }
+
+        /* Extra small devices */
+        @media (max-width: 480px) {
+            .nav-links {
+                width: 80%;
+            }
+
+            .hero-logo {
+                max-width: 200px;
+            }
+
+            .hero .tagline {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .logo {
+                font-size: 1rem;
+            }
+
+            .feature-card h3,
+            .service-card h3 {
+                font-size: 1.3rem;
+            }
+
+            .pricing-card h3 {
+                font-size: 1.4rem;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Scroll animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">Ascend Creative Studio</a>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <img src="logo-no-bg.png" alt="Ascend Creative Studio" class="hero-logo">
+            <p class="tagline">Clean, strategic marketing for brands ready to grow.</p>
+            <a href="#contact" class="cta-button">Let's Work Together</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section>
+        <h2 class="section-title">Strategic Partner for Sustainable Growth</h2>
+        <p class="section-subtitle">
+            Ascend Creative Studio partners with businesses across industries to strengthen their online presence, 
+            attract the right audience, and generate consistent inquiries. My approach blends strategy, design, 
+            and marketing execution to support sustainable growth.
+        </p>
+    </section>
+
+    <!-- What I Do -->
+    <section style="padding: 5rem 5%; max-width: 1200px; margin: 0 auto;">
+        <h2 class="section-title">What I Do</h2>
+        <p class="section-subtitle" style="margin-bottom: 2rem;">
+            At Ascend Creative Studio, I design custom social media ads and content that help local businesses stand out online.
+        </p>
+        <p class="section-subtitle" style="margin-bottom: 4rem;">
+            From eye-catching graphics to engaging video ads, I create scroll-stopping visuals made to attract customers and grow your brand — without the stress of doing it yourself.
+        </p>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; margin-top: 3rem;">
+            <div>
+                <h3 style="font-size: 1.5rem; color: var(--sage-green); margin-bottom: 1.5rem; font-family: 'Lora', serif;">Who It's For</h3>
+                <p style="margin-bottom: 1rem; color: var(--warm-gray); line-height: 1.8;">My services are perfect for:</p>
+                <ul style="list-style: none; padding-left: 0; color: var(--warm-gray); line-height: 1.9;">
+                    <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--sage-green); font-weight: 600;">•</span>
+                        Local businesses wanting to grow online
+                    </li>
+                    <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--sage-green); font-weight: 600;">•</span>
+                        Owners who don't have time for content creation
+                    </li>
+                    <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--sage-green); font-weight: 600;">•</span>
+                        Brands that want professional ads without big-agency prices
+                    </li>
+                    <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--sage-green); font-weight: 600;">•</span>
+                        Anyone ready to look more polished and consistent on social media
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 style="font-size: 1.5rem; color: var(--sage-green); margin-bottom: 1.5rem; font-family: 'Lora', serif;">Why It Works</h3>
+                <p style="margin-bottom: 1rem; color: var(--warm-gray); line-height: 1.8;">I keep things simple, personal, and results-focused.</p>
+                <ul style="list-style: none; padding-left: 0; color: var(--warm-gray); line-height: 1.9;">
+                    <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--sage-green); font-weight: 600;">•</span>
+                        Custom designs made just for your business
+                    </li>
+                    <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--sage-green); font-weight: 600;">•</span>
+                        Content created with real growth in mind
+                    </li>
+                    <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--sage-green); font-weight: 600;">•</span>
+                        Consistent monthly marketing (not random posts)
+                    </li>
+                    <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--sage-green); font-weight: 600;">•</span>
+                        One-on-one communication — no middlemen
+                    </li>
+                </ul>
+                <p style="margin-top: 1.5rem; color: var(--warm-gray); font-weight: 500; line-height: 1.8;">
+                    You get marketing that feels genuine, clean, and effective.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2 class="section-title">What I Offer</h2>
+        <p class="section-subtitle">
+            Comprehensive services designed to elevate your brand and drive meaningful results.
+        </p>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Online Presence & Brand Visibility</h3>
+                <p>Optimization of online profiles, brand consistency, reputation strategy, and visibility improvements to ensure your business stands out.</p>
+            </div>
+            <div class="service-card">
+                <h3>Social Media Marketing & Content Strategy</h3>
+                <p>Clean, professional content and messaging designed to support authority, connection, and engagement with your audience.</p>
+            </div>
+            <div class="service-card">
+                <h3>Lead Generation & Growth Strategy</h3>
+                <p>Conversion-focused messaging and systems that turn attention into real inquiries and opportunities for your business.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <h2 class="section-title">Packages & Pricing</h2>
+        <p class="section-subtitle">
+            Flexible solutions designed to meet your business at every stage of growth.
+        </p>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Starter Ad Package</h3>
+                <p style="color: var(--dusty-blue); font-weight: 500; margin-bottom: 1rem;">Perfect for local businesses who want consistent, professional content without the overwhelm.</p>
+                <div class="price">$700<span class="price-period"> / month</span></div>
+                <p style="font-weight: 600; margin: 1.5rem 0 1rem; color: var(--muted-charcoal);">What's included:</p>
+                <ul class="pricing-features">
+                    <li>4 custom single-frame ads per month</li>
+                    <li>Designed specifically for your brand & audience</li>
+                    <li>Clean, scroll-stopping visuals for social media or promotions</li>
+                    <li>Unlimited minor revisions to get it just right</li>
+                </ul>
+                <p style="margin-top: 1.5rem; color: var(--sage-green); font-weight: 500;">Best for: staying visible, promoting services, sales, or events</p>
+            </div>
+            
+            <div class="pricing-card featured">
+                <div class="pricing-badge">Popular</div>
+                <h3>Growth Ad Package</h3>
+                <p style="color: var(--dusty-blue); font-weight: 500; margin-bottom: 1rem;">A mix of eye-catching graphics + engaging video for stronger reach and results.</p>
+                <div class="price">$950<span class="price-period"> / month</span></div>
+                <p style="font-weight: 600; margin: 1.5rem 0 1rem; color: var(--muted-charcoal);">What's included:</p>
+                <ul class="pricing-features">
+                    <li>2 custom video ads per month</li>
+                    <li>2 custom single-frame ads per month</li>
+                    <li>Branded designs with captions ready to post</li>
+                    <li>Content optimized for social media performance</li>
+                    <li>Unlimited minor revisions</li>
+                </ul>
+                <p style="margin-top: 1.5rem; color: var(--sage-green); font-weight: 500;">Best for: building engagement, running promotions, growing your audience</p>
+            </div>
+            
+            <div class="pricing-card">
+                <h3>Full Social Management Package</h3>
+                <p style="color: var(--dusty-blue); font-weight: 500; margin-bottom: 1rem;">Hands-off marketing while I handle everything for you.</p>
+                <div class="price">$1,250<span class="price-period"> / month</span></div>
+                <p style="font-weight: 600; margin: 1.5rem 0 1rem; color: var(--muted-charcoal);">What's included:</p>
+                <ul class="pricing-features">
+                    <li>I gather and organize your existing social media platforms</li>
+                    <li>Full social media planning & ad strategy</li>
+                    <li>4 custom video ads created and run each month</li>
+                    <li>Ad content broadcast across your preferred platforms (Instagram, Facebook, TikTok, etc.)</li>
+                    <li>Consistent posting schedule</li>
+                    <li>Brand consistency across all content</li>
+                    <li>Performance-focused approach to reach new customers</li>
+                </ul>
+                <p style="margin-top: 1.5rem; color: var(--sage-green); font-weight: 500;">Best for: businesses who want growth without managing content themselves</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="contact-content">
+            <h2>Let's Chat</h2>
+            <p>Ready to elevate your brand and generate consistent growth? Let's start the conversation.</p>
+            <div class="contact-links">
+                <a href="contact.html" class="contact-link primary">
+                    Submit Inquiry Form
+                </a>
+                <a href="mailto:jennah@ascendcs.co" class="contact-link secondary">
+                    Email Me
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tennessee Section -->
+    <section style="text-align: center; padding: 3rem 5%;">
+        <img src="tennessee pic.jpg" alt="Tennessee" style="max-width: 300px; width: 100%; height: auto; border-radius: 15px; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);">
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Ascend Creative Studio. All rights reserved.</p>
+        <p style="margin-top: 0.5rem;">Clean, strategic marketing for brands ready to grow.</p>
+    </footer>
+
+    <script>
+        // Hamburger menu functionality
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when clicking on a link
+        const menuLinks = document.querySelectorAll('.nav-links a');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

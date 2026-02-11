@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Inquiry Form | Ascend Creative Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sage-green: #8B9E8A;
+            --dusty-blue: #8FA3B0;
+            --off-white: #F9F8F6;
+            --warm-gray: #5A5550;
+            --muted-charcoal: #3D3935;
+            --light-sage: #A8B5A7;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background-color: var(--off-white);
+            color: var(--warm-gray);
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Lora', serif;
+            color: var(--muted-charcoal);
+            font-weight: 600;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(249, 248, 246, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 5%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(139, 158, 138, 0.15);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Lora', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--sage-green);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--warm-gray);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--sage-green);
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--sage-green);
+            margin: 3px 0;
+            transition: all 0.3s ease;
+            border-radius: 3px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* Contact Form Section */
+        .contact-hero {
+            padding: 8rem 5% 4rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .form-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--sage-green);
+        }
+
+        .form-header p {
+            font-size: 1.1rem;
+            color: var(--dusty-blue);
+        }
+
+        .contact-form {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-section {
+            margin-bottom: 3rem;
+        }
+
+        .form-section:last-of-type {
+            margin-bottom: 2rem;
+        }
+
+        .form-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--sage-green);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--muted-charcoal);
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="tel"],
+        .form-group input[type="url"],
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid rgba(139, 158, 138, 0.2);
+            border-radius: 8px;
+            font-family: 'Work Sans', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            background-color: var(--off-white);
+        }
+
+        .form-group input[type="text"]:focus,
+        .form-group input[type="email"]:focus,
+        .form-group input[type="tel"]:focus,
+        .form-group input[type="url"]:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--sage-green);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkbox-item input[type="checkbox"],
+        .checkbox-item input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--sage-green);
+            cursor: pointer;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            font-weight: 400;
+            cursor: pointer;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 1.25rem;
+            background-color: var(--sage-green);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(139, 158, 138, 0.2);
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        .submit-button:hover {
+            background-color: var(--dusty-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(143, 163, 176, 0.3);
+        }
+
+        .required {
+            color: var(--sage-green);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--muted-charcoal);
+            color: var(--off-white);
+            text-align: center;
+            padding: 2rem 5%;
+            font-size: 0.9rem;
+            margin-top: 4rem;
+        }
+
+        footer a {
+            color: var(--sage-green);
+            text-decoration: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                right: -100%;
+                top: 0;
+                flex-direction: column;
+                background-color: var(--off-white);
+                width: 70%;
+                height: 100vh;
+                text-align: left;
+                transition: right 0.3s ease;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                padding: 5rem 2rem 2rem;
+                gap: 0;
+                z-index: 1000;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links li {
+                margin: 0;
+                border-bottom: 1px solid rgba(139, 158, 138, 0.15);
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 1.2rem 0;
+                font-size: 1.1rem;
+            }
+
+            .contact-hero {
+                padding: 6rem 5% 3rem;
+            }
+
+            .contact-form {
+                padding: 2rem 1.5rem;
+            }
+
+            .form-header h1 {
+                font-size: 2rem;
+            }
+
+            .form-section h3 {
+                font-size: 1.3rem;
+            }
+
+            .logo {
+                font-size: 1.1rem;
+            }
+
+            nav {
+                padding: 1rem 5%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                width: 80%;
+            }
+
+            .logo {
+                font-size: 1rem;
+            }
+
+            .form-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .contact-form {
+                padding: 1.5rem;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Ascend Creative Studio</a>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="index.html#pricing">Pricing</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Contact Form Section -->
+    <section class="contact-hero">
+        <div class="form-header">
+            <h1>Client Inquiry Form</h1>
+            <p>Let's get to know your business and your goals!<br>Please fill out the form below so I can create content that fits your vision perfectly.</p>
+        </div>
+
+        <form class="contact-form" action="https://formspree.io/f/xjgeklry" method="POST">
+            
+            <!-- Basic Information -->
+            <div class="form-section">
+                <h3>Basic Information</h3>
+                
+                <div class="form-group">
+                    <label for="business-name">Business / Company Name: <span class="required">*</span></label>
+                    <input type="text" id="business-name" name="business-name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="your-name">Your Name: <span class="required">*</span></label>
+                    <input type="text" id="your-name" name="your-name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address: <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number (optional):</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+
+                <div class="form-group">
+                    <label for="website">Website (if you have one):</label>
+                    <input type="url" id="website" name="website">
+                </div>
+            </div>
+
+            <!-- Services & Timeline -->
+            <div class="form-section">
+                <h3>Services & Timeline</h3>
+                
+                <div class="form-group">
+                    <label>Which package are you interested in?</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="package-700" name="package" value="$700 – 4 Custom Single Frame Ads">
+                            <label for="package-700">$700 – 4 Custom Single Frame Ads</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="package-950" name="package" value="$950 – 2 Video Ads + 2 Single Frame Ads">
+                            <label for="package-950">$950 – 2 Video Ads + 2 Single Frame Ads</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="package-1250" name="package" value="$1,250 – Full Social Media Management">
+                            <label for="package-1250">$1,250 – Full Social Media Management</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="package-unsure" name="package" value="Not sure yet — I'd like guidance">
+                            <label for="package-unsure">Not sure yet — I'd like guidance</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>How long are you interested in working together?</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="radio" id="duration-monthly" name="duration" value="Monthly">
+                            <label for="duration-monthly">Monthly</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" id="duration-3months" name="duration" value="3 months">
+                            <label for="duration-3months">3 months</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" id="duration-6months" name="duration" value="6 months">
+                            <label for="duration-6months">6 months</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" id="duration-12months" name="duration" value="12 months">
+                            <label for="duration-12months">12 months</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>When would you like to start?</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="radio" id="start-asap" name="start-time" value="ASAP">
+                            <label for="start-asap">ASAP</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" id="start-2weeks" name="start-time" value="Within 2 weeks">
+                            <label for="start-2weeks">Within 2 weeks</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" id="start-month" name="start-time" value="Within a month">
+                            <label for="start-month">Within a month</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" id="start-exploring" name="start-time" value="Just exploring for now">
+                            <label for="start-exploring">Just exploring for now</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Your Business Goals -->
+            <div class="form-section">
+                <h3>Your Business Goals</h3>
+                
+                <div class="form-group">
+                    <label>What is your main goal right now? (Check all that apply)</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="goal-customers" name="goals" value="Get more customers">
+                            <label for="goal-customers">Get more customers</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="goal-promote" name="goals" value="Promote a product or service">
+                            <label for="goal-promote">Promote a product or service</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="goal-followers" name="goals" value="Grow social media following">
+                            <label for="goal-followers">Grow social media following</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="goal-awareness" name="goals" value="Increase brand awareness">
+                            <label for="goal-awareness">Increase brand awareness</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="goal-launch" name="goals" value="Launch something new">
+                            <label for="goal-launch">Launch something new</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="one-result">If you could get ONE result from marketing right now, what would it be?</label>
+                    <textarea id="one-result" name="one-result"></textarea>
+                </div>
+            </div>
+
+            <!-- Social Media & Platforms -->
+            <div class="form-section">
+                <h3>Social Media & Platforms</h3>
+                
+                <div class="form-group">
+                    <label>Which platforms do you currently use?</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="platform-instagram" name="platforms" value="Instagram">
+                            <label for="platform-instagram">Instagram</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="platform-facebook" name="platforms" value="Facebook">
+                            <label for="platform-facebook">Facebook</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="platform-tiktok" name="platforms" value="TikTok">
+                            <label for="platform-tiktok">TikTok</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="platform-linkedin" name="platforms" value="LinkedIn">
+                            <label for="platform-linkedin">LinkedIn</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="platform-other">Other:</label>
+                    <input type="text" id="platform-other" name="platform-other">
+                </div>
+
+                <div class="form-group">
+                    <label for="social-links">Please link your social media pages (if available):</label>
+                    <textarea id="social-links" name="social-links" rows="3"></textarea>
+                </div>
+            </div>
+
+            <!-- Branding & Style -->
+            <div class="form-section">
+                <h3>Branding & Style</h3>
+                
+                <div class="form-group">
+                    <label>Do you currently have a logo?</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="radio" id="logo-yes" name="logo" value="Yes">
+                            <label for="logo-yes">Yes</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" id="logo-no" name="logo" value="No">
+                            <label for="logo-no">No</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" id="logo-progress" name="logo" value="In progress">
+                            <label for="logo-progress">In progress</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="brand-colors">Brand colors (if known):</label>
+                    <input type="text" id="brand-colors" name="brand-colors">
+                </div>
+
+                <div class="form-group">
+                    <label>Overall vibe you like:</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="vibe-minimal" name="vibe" value="Clean & minimal">
+                            <label for="vibe-minimal">Clean & minimal</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="vibe-bold" name="vibe" value="Bold & eye-catching">
+                            <label for="vibe-bold">Bold & eye-catching</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="vibe-soft" name="vibe" value="Soft & aesthetic">
+                            <label for="vibe-soft">Soft & aesthetic</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="vibe-luxury" name="vibe" value="Luxury & high-end">
+                            <label for="vibe-luxury">Luxury & high-end</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="vibe-fun" name="vibe" value="Fun & playful">
+                            <label for="vibe-fun">Fun & playful</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="brands-love">Are there any brands or pages you love the look of? (Optional)</label>
+                    <textarea id="brands-love" name="brands-love" rows="3"></textarea>
+                </div>
+            </div>
+
+            <!-- Content & Offers -->
+            <div class="form-section">
+                <h3>Content & Offers</h3>
+                
+                <div class="form-group">
+                    <label for="services-promoting">What services/products are you promoting right now?</label>
+                    <textarea id="services-promoting" name="services-promoting"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Do you have photos/videos of your business?</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="radio" id="content-yes" name="content" value="Yes">
+                            <label for="content-yes">Yes</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" id="content-some" name="content" value="Some">
+                            <label for="content-some">Some</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" id="content-no" name="content" value="No — I'll need help with visuals">
+                            <label for="content-no">No — I'll need help with visuals</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="upcoming-promotions">Any promotions, launches, or events coming up?</label>
+                    <textarea id="upcoming-promotions" name="upcoming-promotions" rows="3"></textarea>
+                </div>
+            </div>
+
+            <!-- Final Details -->
+            <div class="form-section">
+                <h3>Final Details</h3>
+                
+                <div class="form-group">
+                    <label for="budget">What's your monthly marketing budget range? (Optional)</label>
+                    <input type="text" id="budget" name="budget">
+                </div>
+
+                <div class="form-group">
+                    <label for="additional-info">Is there anything else you'd like me to know about your business or vision?</label>
+                    <textarea id="additional-info" name="additional-info"></textarea>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-button">Submit Inquiry</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Ascend Creative Studio. All rights reserved.</p>
+        <p style="margin-top: 0.5rem;">Clean, strategic marketing for brands ready to grow.</p>
+    </footer>
+
+    <script>
+        // Hamburger menu functionality
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when clicking on a link
+        const menuLinks = document.querySelectorAll('.nav-links a');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
